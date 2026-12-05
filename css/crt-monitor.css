@@ -1,0 +1,365 @@
+/* ==========================================================================
+   CRT MONITOR STYLES - RETRO 90s PHYSICAL BEZEL & SCREEN
+   ========================================================================== */
+
+.crt-monitor-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Outer CRT Chassis (Beige / Warm Retro Slate) */
+.crt-chassis {
+  background: #E9EEF4;
+  border: 2px solid #1E3A5F;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px #1E3A5F;
+  padding: 16px 16px 14px 16px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Top ventilation vents */
+.crt-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.crt-vents {
+  display: flex;
+  gap: 5px;
+}
+
+.crt-vent {
+  width: 22px;
+  height: 5px;
+  background: #CBD5E1;
+  border: 1px solid #94A3B8;
+  border-radius: 2px;
+}
+
+.crt-brand-badge {
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1E3A5F;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crt-brand-badge .crt-logo-symbol {
+  color: #2563EB;
+  font-size: 12px;
+}
+
+/* Sunken CRT Screen Frame */
+.crt-screen-bezel {
+  background: #0F172A;
+  border: 2px solid #1E3A5F;
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+/* 4:3 Screen Aspect Container */
+.crt-screen-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000000;
+}
+
+/* The Canvas itself */
+.crt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Scanlines Effect Layer (Pointer events none so clicks go through) */
+.crt-scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 5;
+  opacity: 0.85;
+}
+
+/* Glass Reflection & Vignette curvature overlay */
+.crt-glass-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 8px;
+  box-shadow: 
+    inset 0 0 25px rgba(0, 0, 0, 0.6),
+    inset 0 0 60px rgba(15, 23, 42, 0.4);
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    transparent 70%
+  );
+  z-index: 6;
+}
+
+/* OSD (On-Screen Display) badges */
+.crt-osd-overlay {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 7;
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  color: #38BDF8;
+  text-shadow: 0 0 5px rgba(56, 189, 248, 0.8);
+}
+
+.crt-osd-badge {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 3px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(2px);
+}
+
+.crt-osd-badge.speed-tag {
+  color: #FBBF24;
+  border-color: rgba(251, 191, 36, 0.5);
+  text-shadow: 0 0 5px rgba(251, 191, 36, 0.8);
+}
+
+/* Pause indicator text on screen */
+.crt-paused-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #FBBF24;
+  color: #FBBF24;
+  font-family: 'Silkscreen', monospace;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+  z-index: 8;
+  display: none;
+  pointer-events: none;
+  animation: blinkBlink 1s infinite;
+}
+
+.crt-paused-banner.active {
+  display: block;
+}
+
+@keyframes blinkBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+/* Bottom Console Bar - Speaker grills, LED, & Physical Push Buttons */
+.crt-console-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 4px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.crt-power-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crt-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22C55E;
+  border: 1px solid #166534;
+  box-shadow: 0 0 8px #22C55E;
+  transition: background 0.3s ease;
+}
+
+.crt-led.paused {
+  background: #F59E0B;
+  box-shadow: 0 0 8px #F59E0B;
+}
+
+.crt-led.fast {
+  background: #38BDF8;
+  box-shadow: 0 0 8px #38BDF8;
+}
+
+.crt-power-label {
+  font-family: 'Silkscreen', monospace;
+  font-size: 9px;
+  color: #475569;
+  letter-spacing: 0.5px;
+}
+
+/* Speaker Grille Dots */
+.crt-speaker-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 3px);
+  gap: 3px;
+}
+
+.crt-speaker-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #94A3B8;
+}
+
+/* The 3 Physical Control Buttons */
+.crt-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.crt-btn {
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 2px solid #1E3A5F;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0px #1E3A5F;
+  padding: 7px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.crt-btn:hover {
+  background: #F8FAFC;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1E3A5F;
+}
+
+.crt-btn:active,
+.crt-btn.is-active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1E3A5F;
+  background: #E2E8F0;
+}
+
+.crt-btn.crt-btn-blue {
+  background: #EFF6FF;
+  color: #1E40AF;
+}
+
+.crt-btn.crt-btn-blue.is-active {
+  background: #DBEAFE;
+  color: #1E3A8A;
+}
+
+.crt-btn.crt-btn-amber {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.crt-btn.crt-btn-amber:active,
+.crt-btn.crt-btn-amber.is-active {
+  background: #FDE68A;
+}
+
+.crt-btn .btn-icon {
+  font-size: 12px;
+  display: inline-block;
+}
+
+/* Small hint under monitor */
+.crt-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.crt-caption .pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563EB;
+  display: inline-block;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  .crt-chassis {
+    padding: 12px 10px 10px 10px;
+    box-shadow: 4px 4px 0px #1E3A5F;
+  }
+  
+  .crt-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .crt-btn {
+    font-size: 10px;
+    padding: 6px 10px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .crt-console-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .crt-power-section {
+    justify-content: center;
+  }
+}
