@@ -1,5 +1,0 @@
-1. Latar Belakang (Identifikasi masalah)
-2. Fungsi Web
-3. Analisis Web berdasarkan 5 komponen
-4. Perbandingan Web Tangerang Raya X Bekasi
-5. Solusi untuk Web (Termasuk ke Kesimpulan)
