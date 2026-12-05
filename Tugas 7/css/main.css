@@ -1,0 +1,1564 @@
+/* ==========================================================================
+   MAIN.CSS - LIGHT MODE RETRO PIXEL MINIMALIS (BENTO-GRID)
+   Portfolio: Rahma Agustin (RAZE)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & COLOR PALETTE
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette - Light Mode Retro 90s */
+  --bg-page: #F4F8FB;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F8FAFC;
+  --bg-header-window: #E2E8F0;
+  
+  --primary: #2563EB;          /* Royal Blue */
+  --primary-hover: #1D4ED8;
+  --secondary: #38BDF8;        /* Sky Blue */
+  --secondary-light: #E0F2FE;
+  --highlight: #FBBF24;        /* Highlight Amber */
+  --highlight-light: #FEF3C7;
+  --accent-pink: #F472B6;
+  --accent-green: #22C55E;
+  
+  --text-navy: #0F172A;        /* Deep Navy */
+  --text-muted: #475569;       /* Slate */
+  --text-subtle: #64748B;
+  
+  /* Borders & Shadows - Neobrutalist / Retro 90s */
+  --border-color: #1E3A5F;
+  --border-width: 2px;
+  --border-retro: 2px solid var(--border-color);
+  --border-retro-thick: 3px solid var(--border-color);
+  
+  --shadow-retro: 4px 4px 0px var(--border-color);
+  --shadow-retro-hover: 6px 6px 0px var(--border-color);
+  --shadow-retro-active: 2px 2px 0px var(--border-color);
+  --shadow-retro-sm: 2px 2px 0px var(--border-color);
+  --shadow-retro-lg: 8px 8px 0px var(--border-color);
+  
+  /* Radii */
+  --radius-card: 10px;
+  --radius-btn: 6px;
+  --radius-sm: 4px;
+  
+  /* Fonts */
+  --font-pixel: 'Silkscreen', 'Press Start 2P', monospace;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-page);
+  /* Fine subtle pixel grid pattern (engineering paper / 90s retro desktop) */
+  background-image: 
+    linear-gradient(to right, rgba(30, 58, 95, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-navy);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-pixel);
+  color: var(--text-navy);
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+p, li, span, a, input, textarea {
+  font-family: var(--font-sans);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVIGATION BAR (RETRO SYSTEM BAR)
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(244, 248, 251, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--border-retro);
+  padding: 12px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand Logo */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-icon-box {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  padding: 4px 8px;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-navy);
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Desktop Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--text-navy);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  color: var(--primary);
+  transform: translate(-1px, -1px);
+}
+
+/* Live Status Badge in Nav */
+.nav-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-navy);
+}
+
+.status-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+  animation: pulseLive 2s infinite;
+}
+
+@keyframes pulseLive {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.6; }
+}
+
+/* Hamburger Menu Button */
+.nav-hamburger-btn {
+  display: none;
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--text-navy);
+}
+
+/* Mobile Nav Drawer */
+.mobile-nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-nav-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav-menu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 290px;
+  height: 100vh;
+  background: #FFFFFF;
+  border-left: var(--border-retro-thick);
+  box-shadow: -6px 0px 0px rgba(30, 58, 95, 0.2);
+  z-index: 1999;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-menu.active {
+  right: 0;
+}
+
+.mobile-nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: var(--border-retro);
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-nav-link {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--text-navy);
+  padding: 10px 14px;
+  background: var(--bg-card-alt);
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  border-radius: var(--radius-btn);
+}
+
+/* --------------------------------------------------------------------------
+   4. RETRO BUTTONS & COMMON NEOBRUTALIST STYLES
+   -------------------------------------------------------------------------- */
+.retro-btn {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-navy);
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro);
+  padding: 10px 18px;
+  border-radius: var(--radius-btn);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.retro-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-retro-hover);
+  background: #FFFFFF;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-retro-active);
+}
+
+/* Button Variants */
+.retro-btn.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.retro-btn.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.retro-btn.btn-secondary {
+  background: var(--secondary-light);
+  color: #0369A1;
+}
+
+.retro-btn.btn-amber {
+  background: var(--highlight);
+  color: #78350F;
+}
+
+.retro-btn.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: var(--border-retro);
+}
+
+.retro-btn.btn-ghost:hover {
+  background: #FFFFFF;
+  box-shadow: var(--shadow-retro-sm);
+}
+
+.retro-btn.btn-sm {
+  font-size: 10px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-retro-sm);
+}
+
+.retro-btn.btn-sm:hover {
+  box-shadow: var(--shadow-retro);
+}
+
+/* Pixel Tags & Badges */
+.pixel-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  background: var(--secondary-light);
+  color: #0284C7;
+  border: 1px solid #7DD3FC;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+.badge-amber {
+  background: var(--highlight-light);
+  color: #B45309;
+  border: 1px solid #FCD34D;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   5. BENTO-GRID ARCHITECTURE & WINDOW CARDS
+   -------------------------------------------------------------------------- */
+.bento-card {
+  background: var(--bg-card);
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.bento-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-retro-hover);
+}
+
+/* 90s OS Window Titlebar Header on Cards */
+.card-window-header {
+  background: var(--bg-header-window);
+  border-bottom: var(--border-retro);
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.window-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.window-folder-icon {
+  font-size: 13px;
+}
+
+.window-filename {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--text-navy);
+  letter-spacing: 0.5px;
+}
+
+.window-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-ctrl-dot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--text-navy);
+}
+
+/* Section Common Titles */
+.section-wrapper {
+  padding: 70px 0;
+}
+
+.section-header-block {
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.section-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-sys-index {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+
+.section-main-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading-slash {
+  color: var(--highlight);
+}
+
+.section-subtitle-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO SECTION (BENTO SPLIT: PROFILE + CRT MONITOR)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding: 50px 0 60px 0;
+}
+
+.hero-bento-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Left Hero Column: Profile Card */
+.hero-profile-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-top-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Retro Pixel Profile Avatar Box */
+.avatar-pixel-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-photo-frame {
+  width: 110px;
+  height: 110px;
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  position: relative;
+}
+
+.avatar-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.avatar-photo-img:hover {
+  transform: scale(1.08);
+}
+
+.avatar-lvl-badge {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--highlight);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-retro-sm);
+  color: #78350F;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Hero Titles */
+.hero-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-greeting-pill {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--primary);
+  background: var(--secondary-light);
+  border: 1px solid #BAE6FD;
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+}
+
+.hero-name-heading {
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--text-navy);
+}
+
+.hero-nickname {
+  color: var(--primary);
+  font-size: 26px;
+}
+
+.hero-typing-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.typing-cursor {
+  font-weight: 700;
+  animation: blinkCursor 0.9s infinite;
+  color: var(--primary);
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* College Meta Pills */
+.hero-college-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.college-meta-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-card-alt);
+  border: 1px solid #CBD5E1;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-navy);
+}
+
+/* Hero Bio Snippet */
+.hero-bio-p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Hero Mini Stats Grid */
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.mini-stat-card {
+  background: var(--bg-card-alt);
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-btn);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+/* Hero CTA Action Row */
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Right Hero Column: CRT Monitor */
+.hero-crt-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   7. ABOUT ME & DEVELOPER SPEC SHEET (BENTO GRID)
+   -------------------------------------------------------------------------- */
+.about-bento-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.about-narrative-card {
+  padding: 24px;
+}
+
+.about-prose {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text-navy);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-prose strong {
+  color: var(--primary);
+}
+
+/* Spec Sheet Card */
+.about-spec-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.spec-header-title {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--text-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: var(--border-retro);
+  padding-bottom: 10px;
+}
+
+.spec-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed #CBD5E1;
+  font-size: 14px;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.spec-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-navy);
+}
+
+/* Meter / Bar */
+.spec-bar-wrapper {
+  margin-top: 8px;
+}
+
+.spec-bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.spec-progress-track {
+  height: 10px;
+  background: #E2E8F0;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.spec-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-right: 1px solid var(--border-color);
+}
+
+/* --------------------------------------------------------------------------
+   8. SKILLS SECTION (BENTO GRID MODULAR)
+   -------------------------------------------------------------------------- */
+.skills-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.skill-category-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-cat-icon {
+  font-size: 20px;
+}
+
+.skill-cat-name {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--text-navy);
+}
+
+.skill-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-item-pill {
+  background: var(--bg-card-alt);
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-btn);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.15s ease;
+}
+
+.skill-item-pill:hover {
+  border-color: var(--primary);
+  background: var(--secondary-light);
+  transform: translateX(4px);
+}
+
+.skill-name-left {
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-level-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. PROJECTS SECTION (FILTER TABS & BENTO GRID CARDS)
+   -------------------------------------------------------------------------- */
+.projects-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.project-filter-btn {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  padding: 8px 14px;
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  color: var(--text-navy);
+  transition: all 0.15s ease;
+}
+
+.project-filter-btn:hover {
+  background: var(--secondary-light);
+  transform: translate(-1px, -1px);
+}
+
+.project-filter-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-retro);
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* Project Thumbnail Frame */
+.project-thumb-frame {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: #0F172A;
+  border-bottom: var(--border-retro);
+  overflow: hidden;
+}
+
+.project-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-thumb-img {
+  transform: scale(1.05);
+}
+
+.project-badge-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--primary);
+  color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-retro-sm);
+}
+
+.direct-link-notice {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--highlight);
+  color: #78350F;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-retro-sm);
+}
+
+/* Project Card Body */
+.project-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 12px;
+}
+
+.project-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-category-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.project-year-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.project-title {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--text-navy);
+  line-height: 1.4;
+}
+
+.project-summary {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.project-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.project-card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+/* Empty State */
+.projects-empty-state {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-card);
+}
+
+/* --------------------------------------------------------------------------
+   10. EDUCATION & TIMELINE (RETRO LOG)
+   -------------------------------------------------------------------------- */
+.education-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.timeline-entry-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-year-badge {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--primary);
+  background: var(--secondary-light);
+  border: 1px solid #BAE6FD;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+}
+
+.timeline-school-title {
+  font-family: var(--font-pixel);
+  font-size: 17px;
+  color: var(--text-navy);
+}
+
+.timeline-degree-sub {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.timeline-details-p {
+  font-size: 14px;
+  color: var(--text-subtle);
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   11. CONTACT SECTION & FOOTER
+   -------------------------------------------------------------------------- */
+.contact-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+}
+
+.contact-direct-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-action-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-card-alt);
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  color: var(--text-navy);
+  transition: all 0.15s ease;
+}
+
+.contact-action-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-retro);
+  background: #FFFFFF;
+  color: var(--primary);
+}
+
+.contact-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.contact-item-left i {
+  font-size: 20px;
+  color: var(--primary);
+}
+
+/* Contact Message Terminal Box */
+.contact-terminal-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.terminal-header {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-mockup-body {
+  background: #0F172A;
+  border: 1px solid #334155;
+  border-radius: var(--radius-btn);
+  padding: 16px;
+  color: #F8FAFC;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.terminal-line {
+  margin-bottom: 6px;
+}
+
+.terminal-prompt {
+  color: var(--secondary);
+}
+
+.terminal-highlight {
+  color: var(--highlight);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 60px;
+  background: #FFFFFF;
+  border-top: var(--border-retro);
+  padding: 24px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-copyright {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-sys-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   12. INTERACTIVE PROJECT MODAL (PROJECT_VIEWER.EXE / README.md STYLE)
+   -------------------------------------------------------------------------- */
+.project-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.project-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-modal-window {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  background: #FFFFFF;
+  border: var(--border-retro-thick);
+  box-shadow: var(--shadow-retro-lg);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+}
+
+.project-modal-backdrop.active .project-modal-window {
+  transform: translateY(0);
+}
+
+.modal-header-bar {
+  background: var(--bg-header-window);
+  border-bottom: var(--border-retro);
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close-ctrl {
+  background: #FFFFFF;
+  border: var(--border-retro);
+  box-shadow: var(--shadow-retro-sm);
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--text-navy);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease;
+}
+
+.modal-close-ctrl:hover {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.modal-body-scroll {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* README.md Style Document Banner */
+.readme-doc-banner {
+  background: var(--bg-card-alt);
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-btn);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.readme-header-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-navy);
+}
+
+.readme-doc-name {
+  background: #E2E8F0;
+  border: 1px solid #94A3B8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.readme-doc-path {
+  font-size: 11px;
+  color: var(--text-subtle);
+  font-weight: normal;
+}
+
+.readme-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* README.md Markdown Document Body */
+.readme-markdown-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.readme-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.readme-h1 {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--text-navy);
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 8px;
+}
+
+.readme-h2 {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--primary);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.readme-blockquote {
+  background: #EFF6FF;
+  border-left: 4px solid var(--primary);
+  padding: 10px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14px;
+  color: var(--text-navy);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.readme-p {
+  font-size: 15px;
+  color: var(--text-navy);
+  line-height: 1.8;
+}
+
+.readme-ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.readme-ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.readme-list-bullet {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.modal-hero-image-wrap {
+  width: 100%;
+  max-height: 280px;
+  background: #0F172A;
+  border: var(--border-retro);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+}
+
+.modal-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-actions-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+/* Detail Page Specific Styling */
+.detail-nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-screenshot-card {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.detail-screenshot-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid #CBD5E1;
+}
+
+.detail-caption-pill {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--secondary-light);
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* Retro Toast */
+.retro-toast-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 2px solid var(--highlight);
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.4);
+  padding: 12px 20px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  z-index: 2100;
+  transform: translateY(80px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.retro-toast-pill.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-status-badge {
+    display: none;
+  }
+
+  .nav-hamburger-btn {
+    display: block;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-bento-grid,
+  .contact-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-top-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-greeting-pill {
+    align-self: center;
+  }
+
+  .hero-typing-wrap {
+    justify-content: center;
+  }
+
+  .hero-college-pills {
+    justify-content: center;
+  }
+
+  .hero-cta-row {
+    justify-content: center;
+  }
+
+  .hero-name-heading {
+    font-size: 26px;
+  }
+
+  .section-main-heading {
+    font-size: 22px;
+  }
+}
